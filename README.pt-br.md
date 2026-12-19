@@ -41,10 +41,18 @@ Desenvolvedor Full-Stack com foco em arquitetura limpa, código manutenível e e
 ### [portfolio_Luiz-Dev](https://github.com/LuizEduardo-Dev/portfolio_Luiz-Dev)
 Portfólio pessoal apresentando projetos full-stack e arquitetura frontend.
 - **Stack:** Next.js, React, TypeScript, Tailwind CSS
-- **Case / Destaques:** <!-- Adicione o problema resolvido, decisão técnica ou métrica aqui -->
-
-### Sonin Links
+- **Destaques:**
+  - Stage 3D persistente em Three.js puro com shaders GLSL próprios (3D Simplex Noise + Fresnel) controlado por GSAP + Lenis.
+  - Evolução no Lighthouse de **49 para 96 em Performance** (96 Acessibilidade, 96 Best Practices, 91 SEO) removendo bloqueio de hidratação no SSR, aplicando code-splitting abaixo da dobra, adiando o boot do WebGL com `requestIdleCallback` e calibrando geometria/DPR.
+  - Carregamento focado em mobile: o Three.js nem é baixado no celular nem com `prefers-reduced-motion` ativo, evitando travamentos no 4G.
+  - Páginas de case study em SSG (`/projects/[slug]`) com OpenGraph dinâmico e View Transitions.
+    
+### [Sonin Links](https://github.com/LuizEduardo-Dev/achadosdosonin) 
 <!-- Adicione o link de produção ou repositório quando estiver pronto -->
 Plataforma de curadoria de ofertas afiliadas projetada para navegação rápida e uso mobile-first.
 - **Stack:** Next.js, TypeScript, Tailwind CSS, Supabase
-- **Case / Destaques:** <!-- Adicione o problema resolvido, decisão técnica ou métrica aqui -->
+- **Destaques:**
+  - **Zero backend separado e zero `service_role`:** lógica de servidor em Server Actions no Next.js e permissão validada no próprio PostgreSQL via RLS (`app_metadata.role = 'admin'`).
+  - **Pipeline de imagem no navegador:** o browser redimensiona para um canvas 800×800 e comprime para WebP (abaixo de 150 KB) antes do upload direto pro Supabase Storage, evitando limites de serverless.
+  - **Saída de navegador embutido (`/grupo`):** rota ponte que intercepta o browser interno do Instagram/TikTok e força a abertura no Chrome via `intent:` no Android (com instrução rápida no iOS) para links do WhatsApp não quebrarem.
+  - **Cache de borda e PWA:** cache curto (`s-maxage=30`) absorvendo picos de tráfego enquanto novas ofertas entram no ar em menos de 1 minuto; Service Worker (`sw.js`) cacheando assets estáticos e ignorando `/admin` e `/grupo`.
